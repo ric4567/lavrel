@@ -54,92 +54,84 @@
   .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit)); }
   .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .order-form { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-6); }
-  /* the tablet: the steps, the services and the order each take two screens (their stacked content runs past one) */
-  @media (min-width: 640px) and (max-width: 1279px) { #como-funciona { --h: 2; } }
-  @media (min-width: 640px) and (max-width: 1023px) { #ambientes, #pedido { --h: 2; } }
-  @media (min-width: 1024px) and (max-width: 1279px) { .side-photo, .develop { height: min(520px, var(--ly-fit)); } }
-  @media (min-width: 640px) and (max-width: 1023px) { #ambientes .side-photo, #pedido .side-photo { aspect-ratio: 4 / 5; } }
-  /* a short laptop screen (1280x665 and the like): a section grows past one screen rather than run into the next, and the close's big button keeps its height */
-  @media (min-width: 1280px) and (max-height: 820px) { main > :is(section, .section):not(.hero), footer.closing { height: auto; min-height: 100svh; } }
-  .closing__cta > .btn--xl { flex-shrink: 0; }
+  #marcenarias .rows > li { border-bottom: 0; }
+  .step-text { display: contents; }
+  .step-text > h3 { font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: -0.01em; }
+  .step-text > p { color: var(--ink); font-size: var(--t-body); max-width: 52ch; }
+  @media (min-width: 1024px) { .card--row .step-text > p { min-height: 2lh; } }
   .form-note { color: var(--ink); }
   .order-done { display: grid; gap: var(--s-4); justify-items: start; padding-block: var(--s-4); outline: none; }
   .order-done__title { font-family: var(--font-display); font-size: 32px; line-height: 1.1; }
-  @media (max-width: 1023px) { .side-photo, .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+  /* a short laptop screen (1280x665 and the like): a section grows past one screen rather than run into the next, and the close's big button keeps its height */
+  @media (min-width: 1280px) and (max-height: 820px) { main > :is(section, .section):not(.hero), footer.closing { height: auto; min-height: 100svh; } }
+  .closing__cta > .btn--xl { flex-shrink: 0; }
+  /* the big buttons change colour at once on hover: nothing on them moves or fades as the page scrolls under the pointer */
+  :is(.closing__cta, #pedido) .btn { transition-property: transform; }
 
-  /* ================= the phone (under 640): its own layout, made for a thumb and a narrow screen.
-     The sections run at their own height with one rhythm (64px apart), the photographs go edge to edge,
-     the steps become compact rows, the form gets large fields and a full-width button. */
+  /* the small laptop (1024-1279): the three steps in one row, one screen */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #como-funciona .grid > .card { grid-column: auto / span 4; }
+    #como-funciona .panel { --p-h: 240px; }
+    .side-photo, .develop { height: min(520px, var(--ly-fit)); }
+  }
+
+  /* the tablet and the phone (under 1024): one column, each section one screen (the order two on a phone);
+     the photograph takes what the words leave, so a section never ends on an empty band */
+  @media (max-width: 1023px) {
+    :is(#ambientes, #marcenarias, #pedido) > .wrap { display: flex; flex-direction: column; align-items: stretch; }
+    :is(#ambientes, #marcenarias, #pedido) > .wrap > * { width: 100%; max-width: none; margin-left: 0; }
+    .side-photo, .develop { flex: 1 1 0; min-height: 200px; height: auto; aspect-ratio: auto; margin-top: var(--s-6); }
+    /* the order form on the page's own ground: its fields start on the container's left line */
+    .order-form { background: none; border-radius: 0; padding: 0; }
+    /* the rooms in two columns */
+    #ambientes .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); }
+    #ambientes .rows > li { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+    /* the steps: three cards, each a photograph left and its words right */
+    :is(#como-funciona, #faq) > .wrap { display: flex; flex-direction: column; align-items: stretch; }
+    #faq > .wrap > * { width: 100%; max-width: none; margin-left: 0; }
+    #faq .faq { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; }
+    #como-funciona .grid { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--card-gap); }
+    #como-funciona .grid > .card { flex: 1 1 0; background: none; border: 0; box-shadow: none; border-radius: 0; }
+    #como-funciona .card { display: grid; grid-template-columns: minmax(150px, 38%) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--s-5); padding: 0; overflow: hidden; align-content: center; }
+    #como-funciona .card > .step-text { grid-column: 2; grid-row: 1 / -1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+    #como-funciona .step-text > h3 { margin-top: var(--s-3); }
+    #como-funciona .step-text > p { margin: var(--s-2) 0 0; color: var(--muted); }
+    #como-funciona .card > .panel { grid-column: 1; grid-row: 1 / -1; margin: 0; height: 100%; min-height: 120px; --p-h: 100%; border-radius: var(--r-lg); }
+    #como-funciona .card > .panel > img { height: 100%; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .closing__cta.close--type > .btn--xl:not(.btn--wide) { width: 100%; }
+    .closing__links .grid > .stack-5 { grid-column: 1 / -1; }
+    .closing__links .grid > .footer__col { grid-column: auto / span 4; }
+  }
+
+  /* the phone (under 640) */
   @media (max-width: 639px) {
-    html main > .section:not(.hero), html footer.closing { height: auto; min-height: 0; padding: 48px 0; }
-    html footer.closing { padding: 56px 0 32px; }
-    /* sections on the same sand: a hairline between them instead of a wide empty gap */
-    #faq, #marcenarias, #pedido { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 12%, transparent); }
-    html main > .section:not(.hero) > .wrap, html footer.closing > .wrap { height: auto; }
-    h2 { font-size: 34px; line-height: 1.08; }
-    .section-head { margin-bottom: 28px; }
-    .section-head > p { font-size: 17px; line-height: 1.5; }
-
-    /* hero: the kitchen first, edge to edge under the bar, then the words and the button */
-    html main > .hero.hero--split { height: auto; min-height: 0; padding: var(--nav) 0 48px; }
-    #top .hero--split .hero__grid { display: flex; flex-direction: column; gap: 0; }
-    #top .hero--split .hero__media { order: -1; flex: none; height: 46svh; min-height: 280px; max-height: 420px; margin: 0 calc(-1 * var(--gut)) 28px; border-radius: 0; }
+    #pedido { --hm: 2; }
+    #ambientes .side-photo { min-height: 120px; }
+    /* the close and the footer in one screen: the three link columns in one row */
+    .footer__lede { display: none; }
+    .closing__links .grid > .footer__col { grid-column: auto / span 4; }
+    .closing__links .grid > .stack-5 { grid-column: 1 / -1; }
+    /* hero: the kitchen first, then the words and the button, the whole first screen */
+    #top .hero--split .hero__media { order: -1; margin: 0 0 var(--s-6); min-height: 200px; }
     #top .hero--split .hero__media img { object-position: 64% 50%; }
     #top .hero h1 { font-size: 41px; line-height: 1.02; letter-spacing: -0.02em; hyphens: manual; -webkit-hyphens: manual; text-wrap: balance; }
-    #top .hero__kicker + h1 { margin-top: 14px; }
-    #top .hero__lead { font-size: 17px; line-height: 1.5; margin-top: 16px; }
-    #top .hero .btn-row { margin-top: 24px; gap: 8px; }
-    #top .hero .btn-row .btn--primary { height: 52px; font-size: 17px; }
-
-    /* steps: three compact rows, the words left and a square photograph right */
-    #como-funciona .grid { gap: 10px; }
-    #como-funciona .card { display: grid; grid-template-columns: minmax(0, 1fr) 96px; grid-template-rows: auto auto 1fr; column-gap: 16px; align-items: start; padding: 16px; --c-pad: 16px; }
-    #como-funciona .card > .step-num { grid-column: 1; width: 28px; height: 28px; }
-    #como-funciona .card > h3 { grid-column: 1; margin-top: 10px; font-size: 17px; }
-    #como-funciona .card > p { grid-column: 1; margin-top: 4px; font-size: 15px; line-height: 1.45; }
-    #como-funciona .card > .panel { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0; width: 96px; height: 96px; --p-h: 96px; border-radius: 12px; }
-
-    /* rooms: the closet photograph under the heading, then the list */
-    #ambientes .wrap > .span-5 { display: contents; }
-    #ambientes .wrap > .span-5 > *, #ambientes .side-photo { grid-column: 1 / -1; }
-    #ambientes .section-head { order: 1; }
-    #ambientes .side-photo { order: 2; margin: 0 0 20px; aspect-ratio: 4 / 3; height: auto; }
-    #ambientes .rows { order: 3; }
-    .rows > li { padding-block: 14px; }
-    .rows > li > p { font-size: 15px; color: var(--muted); }
-
-    /* questions: tighter rows */
-    #faq .wrap > .span-5 .link { display: none; }
-    #faq .faq { margin-top: 4px; }
-    .faq > .faq__item { padding: 16px 0; }
+    #top .hero .btn-row .btn--primary { width: 100%; }
+    /* type a phone reads at arm's length */
+    .section-head { margin-bottom: var(--s-5); }
+    .rows > li { padding-block: 10px; }
+    .rows > li > p { font-size: 15px; line-height: 1.4; }
+    #faq .section-head > p, #faq .wrap > .span-5 .link { display: none; }
+    .faq > .faq__item { padding-block: 12px; }
     .faq .faq__item > h3 { font-size: 17px; line-height: 1.35; }
-    .faq .faq__item > p { font-size: 15px; color: var(--muted); }
-
-    /* the workshop edge to edge; the joiners' line as a small card */
-    #marcenarias .develop { margin: 24px calc(-1 * var(--gut)) 0; border-radius: 0; aspect-ratio: 4 / 3; height: auto; }
-    #marcenarias .rows { background: var(--surface); border-radius: 16px; padding: 18px 18px 4px; margin-top: 4px; }
-    #marcenarias .rows > li { border-bottom: 0; padding-bottom: 8px; }
-    #marcenarias .wrap > .span-5 > .link { display: inline-block; margin-top: 14px; }
-
-    /* the form: the card edge to edge, fields one per row, large, the button across */
-    #pedido .order-photo { display: none; }
-    #pedido .order-form { margin: 0 calc(-1 * var(--gut)); border-radius: 20px; padding: 24px var(--gut) 20px; }
-    #pedido .form { gap: 16px; }
-    #pedido .field { font-size: 14px; }
-    #pedido .field :is(input, select) { height: 52px; font-size: 16px; border-radius: 12px; }
+    .faq .faq__item > p { font-size: 15px; line-height: 1.45; }
+    #como-funciona .step-text > h3 { font-size: 17px; }
+    #como-funciona .step-text > p { font-size: 15px; line-height: 1.4; }
+    #como-funciona .step-text > .step-num { width: 26px; height: 26px; }
     #pedido .btn-row, #pedido .btn-row .btn { width: 100%; }
-    #pedido .btn-row .btn { height: 54px; font-size: 17px; justify-content: center; }
-
-    /* the close and the footer */
-    .closing__cta h2 { font-size: 32px; }
-    .closing__cta.close--type > .btn--xl { height: 54px; font-size: 17px; }
-    .closing__links { margin-top: 48px; }
-    .closing__links .grid { row-gap: 28px; }
-    .closing__links .footer__col { grid-column: auto / span 6; }
-    .closing__links .footer__col:last-child { grid-column: 1 / -1; }
-    .footer__legal { justify-content: flex-start; gap: 8px 16px; }
-    .footer__legal > .socials:empty { display: none; }
-    .footer__legal > .credits { flex-basis: 100%; margin: 0; text-align: left; }
+    #pedido .btn-row .btn { justify-content: center; }
+    #pedido .field :is(input, select) { font-size: 16px; }
   }
 </style>
 </head>
@@ -208,21 +200,21 @@
       </div>
       <div class="grid">
         <article class="card card--row span-4">
-          <span class="step-num">1</span>
-          <h3>Descreva o ambiente</h3>
-          <p>6 campos, sem cadastro. Leva um minuto.</p>
+          <div class="step-text"><span class="step-num">1</span>
+          <h3 class="card__title">Descreva o ambiente</h3>
+          <p class="card__text">6 campos, sem cadastro. Leva um minuto.</p></div>
           <div class="panel"><img class="frame__img" src="assets/img/photo-f194319951.webp" srcset="assets/img/photo-f194319951-500.webp 500w, assets/img/photo-f194319951-960.webp 960w, assets/img/photo-f194319951.webp 1280w" sizes="(max-width: 1023px) 100vw, 400px" width="1280" height="848" alt="Cozinha em L com armários brancos de alto brilho" loading="lazy" decoding="async" data-source="stand-in" data-subject="kitchen"></div>
         </article>
         <article class="card card--row span-4">
-          <span class="step-num">2</span>
-          <h3>Receba as marcenarias</h3>
-          <p>Até 3 chamam no seu WhatsApp e marcam a medição.</p>
+          <div class="step-text"><span class="step-num">2</span>
+          <h3 class="card__title">Receba as marcenarias</h3>
+          <p class="card__text">Até 3 chamam no seu WhatsApp e marcam a medição.</p></div>
           <div class="panel"><img class="frame__img" src="assets/img/photo-f63214097.webp" srcset="assets/img/photo-f63214097-500.webp 500w, assets/img/photo-f63214097-960.webp 960w, assets/img/photo-f63214097.webp 1280w" sizes="(max-width: 1023px) 100vw, 400px" width="1280" height="853" alt="Marceneiro marca a medida na madeira com lápis e régua" loading="lazy" decoding="async" data-source="stand-in" data-subject="measuring"></div>
         </article>
         <article class="card card--row span-4">
-          <span class="step-num">3</span>
-          <h3>Compare e escolha</h3>
-          <p>Cada uma manda projeto e preço. Você fecha com quem quiser.</p>
+          <div class="step-text"><span class="step-num">3</span>
+          <h3 class="card__title">Compare e escolha</h3>
+          <p class="card__text">Cada uma manda projeto e preço. Você fecha com quem quiser.</p></div>
           <div class="panel"><img class="frame__img" src="assets/img/photo-f196497984.webp" srcset="assets/img/photo-f196497984-500.webp 500w, assets/img/photo-f196497984-960.webp 960w, assets/img/photo-f196497984.webp 1280w" sizes="(max-width: 1023px) 100vw, 400px" width="1280" height="853" alt="Mão guia uma peça de madeira na serra de fita da oficina" loading="lazy" decoding="async" data-source="stand-in" data-subject="workshop"></div>
         </article>
       </div>
@@ -279,7 +271,7 @@
         <ul class="rows">
           <li><span class="rows__name">Tem uma marcenaria em Joinville?</span><p>Receba pedidos com ambiente, prazo e orçamento já definidos.</p></li>
         </ul>
-        <a class="link" href="#pedido" data-wa-join target="_blank" rel="noopener">Quero receber pedidos</a>
+        <a class="link" href="#pedido" data-wa-join target="_blank" rel="noopener">Receber pedidos</a>
       </div>
       <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/img/photo-f189764489.webp" srcset="assets/img/photo-f189764489-500.webp 500w, assets/img/photo-f189764489-960.webp 960w, assets/img/photo-f189764489.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="1924" alt="Bancada de uma marcenaria com uma tábua sendo trabalhada e máquinas ao fundo" loading="lazy" decoding="async" data-source="stand-in" data-subject="workshop"></figure>
     </div>
