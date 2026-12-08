@@ -1,0 +1,18 @@
+# private / working files: never published
+parceiros/
+planilha/
+shots/
+names.json
+.taste-skill/
+*.original.*
+_mobile-preview.html
+# kit parts this page does not load (demos, 3D, photo library)
+assets/photos/
+assets/objects/
+assets/scenes/
+assets/effects/
+assets/diagrams/
+assets/components/
+assets/**/_demo/
+assets/**/*.html
+assets/**/*.md

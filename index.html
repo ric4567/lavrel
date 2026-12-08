@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pt-BR" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lavrel: orçamentos de móveis planejados em Joinville</title>
+<meta name="description" content="Descreva o ambiente em um minuto e receba até três orçamentos de marcenarias de Joinville, sem custo e sem compromisso.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lavrel: orçamentos de móveis planejados em Joinville">
+<meta property="og:description" content="Até três marcenarias de Joinville medem e orçam o seu ambiente. Você não paga pelo pedido.">
+<meta property="og:image" content="https://ric4567.github.io/lavrel/share.jpg">
+<meta property="og:url" content="https://ric4567.github.io/lavrel/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#e6dbc7">
+<link rel="canonical" href="https://ric4567.github.io/lavrel/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #e6dbc7; --p-surface: #ddd0b9; --p-ink: #062b8a; --p-muted: #3253a4;
+  --p-accent: #062b8a; --p-accent-ink: #e6dbc7; --p-action: #062b8a; --p-action-ink: #e6dbc7;
+  --p-inv-bg: #062b8a; --p-inv-surface: #153a90; --p-inv-ink: #e6dbc7; --p-inv-muted: #aab0bc;
+  --p-inv-accent: #e6dbc7; --p-inv-accent-ink: #062b8a; --p-inv-action: #e6dbc7; --p-inv-action-ink: #062b8a;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<!-- page CSS: the steps' panels, the photographs beside the services, the moment and the order form -->
+<style>
+  #como-funciona .panel { --p-h: 336px; }
+  .side-photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(620px, var(--ly-fit)); background: var(--surface); }
+  .side-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit)); }
+  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .order-form { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-6); }
+  /* the tablet: the steps, the services and the order each take two screens (their stacked content runs past one) */
+  @media (min-width: 640px) and (max-width: 1279px) { #como-funciona { --h: 2; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #ambientes, #pedido { --h: 2; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .side-photo, .develop { height: min(520px, var(--ly-fit)); } }
+  @media (min-width: 640px) and (max-width: 1023px) { #ambientes .side-photo, #pedido .side-photo { aspect-ratio: 4 / 5; } }
+  /* a short laptop screen (1280x665 and the like): a section grows past one screen rather than run into the next, and the close's big button keeps its height */
+  @media (min-width: 1280px) and (max-height: 820px) { main > :is(section, .section):not(.hero), footer.closing { height: auto; min-height: 100svh; } }
+  .closing__cta > .btn--xl { flex-shrink: 0; }
+  .form-note { color: var(--ink); }
+  .order-done { display: grid; gap: var(--s-4); justify-items: start; padding-block: var(--s-4); outline: none; }
+  .order-done__title { font-family: var(--font-display); font-size: 32px; line-height: 1.1; }
+  @media (max-width: 1023px) { .side-photo, .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+
+  /* ================= the phone (under 640): its own layout, made for a thumb and a narrow screen.
+     The sections run at their own height with one rhythm (64px apart), the photographs go edge to edge,
+     the steps become compact rows, the form gets large fields and a full-width button. */
+  @media (max-width: 639px) {
+    html main > .section:not(.hero), html footer.closing { height: auto; min-height: 0; padding: 48px 0; }
+    html footer.closing { padding: 56px 0 32px; }
+    /* sections on the same sand: a hairline between them instead of a wide empty gap */
+    #faq, #marcenarias, #pedido { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 12%, transparent); }
+    html main > .section:not(.hero) > .wrap, html footer.closing > .wrap { height: auto; }
+    h2 { font-size: 34px; line-height: 1.08; }
+    .section-head { margin-bottom: 28px; }
+    .section-head > p { font-size: 17px; line-height: 1.5; }
+
+    /* hero: the kitchen first, edge to edge under the bar, then the words and the button */
+    html main > .hero.hero--split { height: auto; min-height: 0; padding: var(--nav) 0 48px; }
+    #top .hero--split .hero__grid { display: flex; flex-direction: column; gap: 0; }
+    #top .hero--split .hero__media { order: -1; flex: none; height: 46svh; min-height: 280px; max-height: 420px; margin: 0 calc(-1 * var(--gut)) 28px; border-radius: 0; }
+    #top .hero--split .hero__media img { object-position: 64% 50%; }
+    #top .hero h1 { font-size: 41px; line-height: 1.02; letter-spacing: -0.02em; hyphens: manual; -webkit-hyphens: manual; text-wrap: balance; }
+    #top .hero__kicker + h1 { margin-top: 14px; }
+    #top .hero__lead { font-size: 17px; line-height: 1.5; margin-top: 16px; }
+    #top .hero .btn-row { margin-top: 24px; gap: 8px; }
+    #top .hero .btn-row .btn--primary { height: 52px; font-size: 17px; }
+
+    /* steps: three compact rows, the words left and a square photograph right */
+    #como-funciona .grid { gap: 10px; }
+    #como-funciona .card { display: grid; grid-template-columns: minmax(0, 1fr) 96px; grid-template-rows: auto auto 1fr; column-gap: 16px; align-items: start; padding: 16px; --c-pad: 16px; }
+    #como-funciona .card > .step-num { grid-column: 1; width: 28px; height: 28px; }
+    #como-funciona .card > h3 { grid-column: 1; margin-top: 10px; font-size: 17px; }
+    #como-funciona .card > p { grid-column: 1; margin-top: 4px; font-size: 15px; line-height: 1.45; }
+    #como-funciona .card > .panel { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0; width: 96px; height: 96px; --p-h: 96px; border-radius: 12px; }
+
+    /* rooms: the closet photograph under the heading, then the list */
+    #ambientes .wrap > .span-5 { display: contents; }
+    #ambientes .wrap > .span-5 > *, #ambientes .side-photo { grid-column: 1 / -1; }
+    #ambientes .section-head { order: 1; }
+    #ambientes .side-photo { order: 2; margin: 0 0 20px; aspect-ratio: 4 / 3; height: auto; }
+    #ambientes .rows { order: 3; }
+    .rows > li { padding-block: 14px; }
+    .rows > li > p { font-size: 15px; color: var(--muted); }
+
+    /* questions: tighter rows */
+    #faq .wrap > .span-5 .link { display: none; }
+    #faq .faq { margin-top: 4px; }
+    .faq > .faq__item { padding: 16px 0; }
+    .faq .faq__item > h3 { font-size: 17px; line-height: 1.35; }
+    .faq .faq__item > p { font-size: 15px; color: var(--muted); }
+
+    /* the workshop edge to edge; the joiners' line as a small card */
+    #marcenarias .develop { margin: 24px calc(-1 * var(--gut)) 0; border-radius: 0; aspect-ratio: 4 / 3; height: auto; }
+    #marcenarias .rows { background: var(--surface); border-radius: 16px; padding: 18px 18px 4px; margin-top: 4px; }
+    #marcenarias .rows > li { border-bottom: 0; padding-bottom: 8px; }
+    #marcenarias .wrap > .span-5 > .link { display: inline-block; margin-top: 14px; }
+
+    /* the form: the card edge to edge, fields one per row, large, the button across */
+    #pedido .order-photo { display: none; }
+    #pedido .order-form { margin: 0 calc(-1 * var(--gut)); border-radius: 20px; padding: 24px var(--gut) 20px; }
+    #pedido .form { gap: 16px; }
+    #pedido .field { font-size: 14px; }
+    #pedido .field :is(input, select) { height: 52px; font-size: 16px; border-radius: 12px; }
+    #pedido .btn-row, #pedido .btn-row .btn { width: 100%; }
+    #pedido .btn-row .btn { height: 54px; font-size: 17px; justify-content: center; }
+
+    /* the close and the footer */
+    .closing__cta h2 { font-size: 32px; }
+    .closing__cta.close--type > .btn--xl { height: 54px; font-size: 17px; }
+    .closing__links { margin-top: 48px; }
+    .closing__links .grid { row-gap: 28px; }
+    .closing__links .footer__col { grid-column: auto / span 6; }
+    .closing__links .footer__col:last-child { grid-column: 1 / -1; }
+    .footer__legal { justify-content: flex-start; gap: 8px 16px; }
+    .footer__legal > .socials:empty { display: none; }
+    .footer__legal > .credits { flex-basis: 100%; margin: 0; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<!-- type: service (site-kind other)
+     deal: hero split (deal.mjs --type service --has photo), nav nav-split, close close-type,
+     footer footer-dark (re-dealt from footer-visit: the service has no door or street to visit),
+     rhythm surface-pairs (the steps on the one surface band), buttons solid, mark dots,
+     palette cobalt-on-sand (a warm sand ground like raw MDF and pine, the navy of a joiner's pencil line),
+     type newsreader (Newsreader / Hanken Grotesk)
+     moments: picture-develops on the workshop photograph in #marcenarias
+     plan: hero (the finished kitchen, use) 1 · como-funciona steps (room, measuring, cutting) 1 ·
+     ambientes services-list (a closet) 1 · perguntas faq (calm) 1 · marcenarias (the workshop, develops) 1 ·
+     pedido booking form beside a photograph of measuring 1 · footer.closing 1 -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#como-funciona">Como funciona</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#ambientes">Ambientes <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3"><p class="t-label">Casa</p><a href="#ambientes">Cozinha<span>Armários, ilha e torre quente</span></a><a href="#ambientes">Dormitório e closet<span>Guarda-roupa e cabeceira</span></a><a href="#ambientes">Banheiro<span>Gabinete, espelheira e nichos</span></a></div>
+            <div class="menu-col span-3"><p class="t-label">Mais</p><a href="#ambientes">Sala e home office<span>Painel, estante e mesa</span></a><a href="#ambientes">Área de serviço<span>Lavanderia e despensa</span></a><a href="#pedido">Mais de um ambiente<span>Tudo no mesmo pedido</span></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Perguntas</a></div>
+      <div class="nav__item"><a class="nav__link" href="#marcenarias">Marcenarias</a></div>
+    </nav>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span><span translate="no">Lavrel</span></a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#pedido">Pedir orçamentos</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Resposta em até 1 dia útil</p>
+        <h1 id="hero-h">Móveis planejados em Joinville</h1>
+        <p class="hero__lead">Receba até 3 orçamentos de marcenarias da cidade. Conte o ambiente, o prazo e quanto quer gastar; elas chamam você para medir. O pedido é grátis.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#pedido">Pedir orçamentos<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#como-funciona">Como funciona</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <!-- stand-in: the client's own photograph of a finished kitchen goes here -->
+        <picture data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-f192968130-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-f192968130.webp" srcset="assets/img/photo-f192968130-500.webp 500w, assets/img/photo-f192968130-960.webp 960w, assets/img/photo-f192968130-1280.webp 1280w, assets/img/photo-f192968130.webp 1920w" sizes="(max-width: 1023px) 100vw, 1080px" width="1920" height="1280" alt="Cozinha planejada com armários de madeira escura, bancada de pedra clara e parede em ripado" style="--ly-pos: 62% 50%" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="kitchen"></picture>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section ground-surface" id="como-funciona" aria-labelledby="como-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="como-h">Do pedido à medição em 3 passos</h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-4">
+          <span class="step-num">1</span>
+          <h3>Descreva o ambiente</h3>
+          <p>6 campos, sem cadastro. Leva um minuto.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f194319951.webp" srcset="assets/img/photo-f194319951-500.webp 500w, assets/img/photo-f194319951-960.webp 960w, assets/img/photo-f194319951.webp 1280w" sizes="(max-width: 1023px) 100vw, 400px" width="1280" height="848" alt="Cozinha em L com armários brancos de alto brilho" loading="lazy" decoding="async" data-source="stand-in" data-subject="kitchen"></div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="step-num">2</span>
+          <h3>Receba as marcenarias</h3>
+          <p>Até 3 chamam no seu WhatsApp e marcam a medição.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f63214097.webp" srcset="assets/img/photo-f63214097-500.webp 500w, assets/img/photo-f63214097-960.webp 960w, assets/img/photo-f63214097.webp 1280w" sizes="(max-width: 1023px) 100vw, 400px" width="1280" height="853" alt="Marceneiro marca a medida na madeira com lápis e régua" loading="lazy" decoding="async" data-source="stand-in" data-subject="measuring"></div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="step-num">3</span>
+          <h3>Compare e escolha</h3>
+          <p>Cada uma manda projeto e preço. Você fecha com quem quiser.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f196497984.webp" srcset="assets/img/photo-f196497984-500.webp 500w, assets/img/photo-f196497984-960.webp 960w, assets/img/photo-f196497984.webp 1280w" sizes="(max-width: 1023px) 100vw, 400px" width="1280" height="853" alt="Mão guia uma peça de madeira na serra de fita da oficina" loading="lazy" decoding="async" data-source="stand-in" data-subject="workshop"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ambientes" aria-labelledby="ambientes-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="ambientes-h">Móveis para cozinha, closet, banheiro e sala</h2>
+          <p>Um pedido pode juntar mais de um ambiente.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Cozinha</span><p>Armários, ilha, torre quente e despensa.</p></li>
+          <li><span class="rows__name">Dormitório e closet</span><p>Guarda-roupa, cabeceira e closet aberto.</p></li>
+          <li><span class="rows__name">Banheiro</span><p>Gabinete, espelheira e nichos.</p></li>
+          <li><span class="rows__name">Sala e home office</span><p>Painel de TV, estante e mesa.</p></li>
+          <li><span class="rows__name">Área de serviço</span><p>Armários de lavanderia.</p></li>
+        </ul>
+      </div>
+      <figure class="side-photo span-6 start-7">
+        <img src="assets/img/photo-f198261758.webp" srcset="assets/img/photo-f198261758-500.webp 500w, assets/img/photo-f198261758-960.webp 960w, assets/img/photo-f198261758.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="1920" alt="Closet aberto em madeira com prateleiras, cabideiro e gaveteiro" style="object-position: 50% 40%" loading="lazy" decoding="async" data-source="stand-in" data-subject="closet">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="faq-h">Perguntas sobre o orçamento</h2>
+          <p>O que quase todo mundo quer saber antes de pedir.</p>
+        </div>
+        <a class="link" href="#pedido">Ir para o pedido</a>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item"><h3>Quanto custa o pedido de orçamento?</h3><p>Nada. As marcenarias pagam pelo contato.</p></div>
+        <div class="faq__item"><h3>Quantas marcenarias de Joinville vão me chamar?</h3><p>Até 3, todas de Joinville, no seu WhatsApp.</p></div>
+        <div class="faq__item"><h3>Preciso de um projeto de móveis pronto?</h3><p>Não. A marcenaria mede e desenha com você.</p></div>
+        <div class="faq__item"><h3>Posso pedir orçamento com o imóvel em obra?</h3><p>Pode. A medição espera a entrega das chaves.</p></div>
+        <div class="faq__item"><h3>Sou obrigado a fechar algum orçamento?</h3><p>Não. Você compara e decide se fecha, e com quem.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="marcenarias" aria-labelledby="marcenarias-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="marcenarias-h">Quem faz os seus móveis</h2>
+          <p>Marcenarias de Joinville com oficina própria. Cada pedido vai para 3 delas, no máximo, e nunca vira uma fila de ligações.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Tem uma marcenaria em Joinville?</span><p>Receba pedidos com ambiente, prazo e orçamento já definidos.</p></li>
+        </ul>
+        <a class="link" href="#pedido" data-wa-join target="_blank" rel="noopener">Quero receber pedidos</a>
+      </div>
+      <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/img/photo-f189764489.webp" srcset="assets/img/photo-f189764489-500.webp 500w, assets/img/photo-f189764489-960.webp 960w, assets/img/photo-f189764489.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="1924" alt="Bancada de uma marcenaria com uma tábua sendo trabalhada e máquinas ao fundo" loading="lazy" decoding="async" data-source="stand-in" data-subject="workshop"></figure>
+    </div>
+  </section>
+
+  <section class="section" id="pedido" aria-labelledby="pedido-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="pedido-h">Pedir orçamentos</h2>
+          <p>6 campos. As marcenarias chamam no seu WhatsApp em até um dia útil.</p>
+        </div>
+        <div class="order-form">
+          <form class="form" method="post" data-fix="Falta preencher {n} campo(s)." novalidate>
+            <div class="field"><label for="f-name">Seu nome</label>
+              <input id="f-name" name="nome" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Escreva seu nome.</p></div>
+            <div class="field"><label for="f-tel">WhatsApp</label>
+              <input id="f-tel" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-tel-err">
+              <p class="field__error" id="f-tel-err" hidden>Escreva o número do WhatsApp com DDD.</p></div>
+            <div class="field"><label for="f-room">Ambiente</label>
+              <select id="f-room" name="ambiente" required aria-describedby="f-room-err">
+                <option value="">Escolha</option><option>Cozinha</option><option>Dormitório ou closet</option><option>Banheiro</option><option>Sala ou home office</option><option>Área de serviço</option><option>Mais de um ambiente</option>
+              </select>
+              <p class="field__error" id="f-room-err" hidden>Escolha o ambiente.</p></div>
+            <div class="field"><label for="f-district">Bairro</label>
+              <input id="f-district" name="bairro" type="text" autocomplete="address-level3" required aria-describedby="f-district-err">
+              <p class="field__error" id="f-district-err" hidden>Escreva o bairro do imóvel.</p></div>
+            <div class="field"><label for="f-when">Quando o imóvel fica pronto</label>
+              <select id="f-when" name="prazo" required aria-describedby="f-when-err">
+                <option value="">Escolha</option><option>Já está pronto</option><option>Em até 3 meses</option><option>De 3 a 6 meses</option><option>Mais de 6 meses</option>
+              </select>
+              <p class="field__error" id="f-when-err" hidden>Escolha quando o imóvel fica pronto.</p></div>
+            <div class="field"><label for="f-budget">Quanto pretende investir</label>
+              <select id="f-budget" name="orcamento" required aria-describedby="f-budget-err">
+                <option value="">Escolha</option><option>Até R$ 10 mil</option><option>De R$ 10 a 20 mil</option><option>De R$ 20 a 40 mil</option><option>Mais de R$ 40 mil</option><option>Ainda não sei</option>
+              </select>
+              <p class="field__error" id="f-budget-err" hidden>Escolha uma faixa, ou "Ainda não sei".</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Pedir orçamentos</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+            <p class="t-small form-note">Ao pedir, você autoriza o envio do pedido a até 3 marcenarias de Joinville. Seus dados não são vendidos. <a class="link" href="privacidade.html">Privacidade</a></p>
+          </form>
+        </div>
+      </div>
+      <figure class="side-photo order-photo span-6 start-7">
+        <img src="assets/img/photo-f201834420.webp" srcset="assets/img/photo-f201834420-500.webp 500w, assets/img/photo-f201834420-960.webp 960w, assets/img/photo-f201834420.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="1917" alt="Mãos de marceneiro conferem a medida de uma peça de madeira" style="object-position: 50% 55%" loading="lazy" decoding="async" data-source="stand-in" data-subject="measuring">
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">3 orçamentos de marcenaria, 1 formulário</h2>
+        <p>Grátis para você. Marcenarias de Joinville, resposta em até um dia útil.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="#pedido">Pedir orçamentos<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span><span translate="no">Lavrel</span></a>
+          <p class="footer__lede">Móveis planejados em Joinville, do pedido à medição.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Pedido</h3><ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="#pedido">Pedir orçamentos</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Ambientes</h3><ul><li><a href="#ambientes">Cozinha</a></li><li><a href="#ambientes">Closet</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Ajuda</h3><ul><li><a href="#faq">Perguntas</a></li><li><a href="#marcenarias">Marcenarias</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Lavrel &nbsp; <a href="privacidade.html">Privacidade</a></span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Fotos via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Ação rápida">
+  <a class="btn btn--primary" href="#pedido">Pedir orçamentos</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="js/config.js"></script>
+<script type="module" src="js/lead.js"></script>
+</body>
+</html>
