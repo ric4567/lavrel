@@ -4,7 +4,7 @@
    googleAds:  the conversion id (AW-...) and label from Google Ads > Goals > Conversions
    ga4:        optional Google Analytics 4 id (G-...) */
 window.LAVREL = {
-  whatsapp: '',
+  whatsapp: '554796073875',
   planilha: '',
   googleAds: { id: '', conversao: '' },
   ga4: ''
