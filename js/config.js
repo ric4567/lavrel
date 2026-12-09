@@ -5,7 +5,7 @@
    ga4:        optional Google Analytics 4 id (G-...) */
 window.LAVREL = {
   whatsapp: '554796073875',
-  planilha: '',
+  planilha: 'https://script.google.com/macros/s/AKfycbxfYkIhvU5Tx_SRUH80-B3U1Y45jwryC-7jHqy8RjR2oAu5wXSSDjwwTr9_YxfVxOlpcQ/exec',
   googleAds: { id: '', conversao: '' },
   ga4: ''
 };
