@@ -6,6 +6,6 @@
 window.LAVREL = {
   whatsapp: '554796073875',
   planilha: 'https://script.google.com/macros/s/AKfycbxfYkIhvU5Tx_SRUH80-B3U1Y45jwryC-7jHqy8RjR2oAu5wXSSDjwwTr9_YxfVxOlpcQ/exec',
-  googleAds: { id: '', conversao: '' },
+  googleAds: { id: 'AW-18625686158', conversao: 'sO6fCLCU68gdEI7VtbFF' },
   ga4: ''
 };
